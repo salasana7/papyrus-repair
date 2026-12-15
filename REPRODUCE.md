@@ -9,9 +9,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python check.py
+python test_fill.py
 ```
 
-This verifies file hashes and recomputes the geometry and ink numbers from actual mesh coordinates, detector logits, ink masks and certainty masks. It does not need a GPU or model weights. The source data are two windings of the same scroll. Tests on other scrolls are still needed.
+This verifies file hashes and recomputes the geometry and ink numbers from actual mesh coordinates, detector logits, ink masks and certainty masks. The second script runs three synthetic tests. Neither script needs a GPU or model weights. The source data are two windings of the same scroll. Tests on other scrolls are still needed.
 
 ## Repeat the repairs from the original surface prediction
 
@@ -20,6 +21,24 @@ python replay.py cache rerun --download
 ```
 
 The download includes about 112 MB of public PHerc. 1447 M7 blocks. To use a local cache, omit `--download`. Put the Zarr group at `cache/m7` with native array `cache/m7/0`. Input hashes are checked before use. Supply a new output directory on every run. The program reads each damaged mesh, fills its holes, then compares all coordinates with the saved output. It also checks a harmonic fill with the same edges. No ink labels, published interior coordinates or target scores enter either fit.
+
+## Repair your own mesh
+
+Use a tifxyz mesh at scale 0.25 and a native-resolution M7 Zarr array in the same scan coordinates. The array must have unsigned 8-bit values in Z, Y, X order. The example paths below work after you [repeat the repairs](#repeat-the-repairs-from-the-original-surface-prediction). Substitute your mesh and matching M7 paths for your own scan. Choose a new output directory each time.
+
+To fill existing holes, run the following command. It keeps all surrounding points fixed and writes the new mesh and a `repair.json` report to `proposal`.
+
+```sh
+python fill.py examples/w058/masked cache/m7/0 proposal
+```
+
+To replace a suspect rectangle, pass the starting row, column, height and width in mesh vertices.
+
+```sh
+python preview.py examples/w058/published cache/m7/0 single-gap --box 16 304 64 64
+```
+
+Open the output in VC3D and inspect the CT cross-sections before accepting a change. The tool skips irregular holes, holes at the border and gaps wider or taller than 96 vertices. We tested 64 × 64 vertices, about 2.21 mm across. Performance on larger gaps and at different voxel sizes is unknown.
 
 ## Repeat the detector run
 
@@ -47,7 +66,7 @@ The test used the bundled macOS VC3D command. The [solver](https://github.com/Sc
 
 The [source meshes and labels](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces/tree/7e4d918712a8d8642a6fdeee45b80217c1e98317) are from Youssef Nader's PHerc. 1447 dataset. The [CT and M7 volume](https://scrollprize.org/data_browser/PHerc1447) are from the Vesuvius Challenge, volume 20250521151220, native 8.64 µm. No ink weights were fitted or fine-tuned. The published geometry and M7 may share inputs. The benchmark tests whether a known surface can be recovered after deleting coordinates. It cannot prove the true material identity of every point.
 
-The test took 288 × 384 mesh vertices per winding starting at row 768, column 408 in w058 and row 168, column 648 in w060. We chose the highest certainty coverage among complete crops at stride 24 using the certainty mask alone. Each of the twelve 96 × 96 grid cells lost its middle 64 × 64 vertices. Each deleted square is about 2.21 mm across. See data/protocol.md for the plan and data/measure.md for the scoring rule.
+The test took 288 × 384 mesh vertices per winding starting at row 768, column 408 in w058 and row 168, column 648 in w060. We chose the highest certainty coverage among complete crops at stride 24 using the certainty mask alone. Each of the twelve 96 × 96 grid cells lost its middle 64 × 64 vertices. Each deleted square is about 2.21 mm across. See the [test plan](data/protocol.md) and [scoring rule](data/measure.md).
 
 For geometry, project each coordinate error onto the unit normal of the published surface at the same grid vertex. A small projected error can hide tangential drift, so the tables also include Euclidean error. The first and last samples in a hole are at distances of one grid step from retained anchors. Outside points must remain identical. A vertex farther than ten voxels from the reference plane indicates a large discrepancy. It does not prove a sheet switch.
 
@@ -68,4 +87,4 @@ The expected secondary scores are in data/secondary-v4.json. The primary offline
 
 ## Inspection viewer
 
-Open inspect.html in a browser. It includes the full two fields as 8-bit displays with raw probability maps converted from the smoothed logits. The CT view and README comparison use plane 12. Subtract 50 from each intensity, multiply by 1.8, clip to 0–255 and convert to unsigned 8-bit grayscale. The README panels are the same PNG files embedded in the viewer. Toggles only affect the display. The warmer outline marks the boundary of each hidden region. A region can lack labels even when CT is available. The exact scores use the full-precision arrays.
+Open inspect.html in a browser. It includes the full two fields as 8-bit displays with raw probability maps converted from the smoothed logits. The CT view and [surface comparisons](RESULTS.md) use plane 12. Subtract 50 from each intensity, multiply by 1.8, clip to 0–255 and convert to unsigned 8-bit grayscale. The surface comparison panels are the same PNG files embedded in the viewer. Toggles only affect the display. The warmer outline marks the boundary of each hidden region. A region can lack labels even when CT is available. The exact scores use the full-precision arrays.
