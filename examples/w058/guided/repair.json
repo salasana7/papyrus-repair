@@ -1,0 +1,110 @@
+[
+ {
+  "top": 16,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8935679793357849,
+  "max_shift": 16.243202209472656
+ },
+ {
+  "top": 16,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8563802242279053,
+  "max_shift": 18.893991470336914
+ },
+ {
+  "top": 16,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8757898807525635,
+  "max_shift": 20.08444595336914
+ },
+ {
+  "top": 16,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8672102689743042,
+  "max_shift": 9.172457695007324
+ },
+ {
+  "top": 112,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8308814764022827,
+  "max_shift": 10.4320707321167
+ },
+ {
+  "top": 112,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8104186058044434,
+  "max_shift": 13.04404354095459
+ },
+ {
+  "top": 112,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8276758193969727,
+  "max_shift": 10.376137733459473
+ },
+ {
+  "top": 112,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8947285413742065,
+  "max_shift": 7.95353364944458
+ },
+ {
+  "top": 208,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.7611082196235657,
+  "max_shift": 37.0
+ },
+ {
+  "top": 208,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9168938398361206,
+  "max_shift": 31.188901901245117
+ },
+ {
+  "top": 208,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9270969033241272,
+  "max_shift": 9.237528800964355
+ },
+ {
+  "top": 208,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9021296501159668,
+  "max_shift": 13.03791618347168
+ }
+]

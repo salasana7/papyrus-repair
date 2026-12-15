@@ -1,0 +1,110 @@
+[
+ {
+  "top": 16,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.5474682450294495,
+  "max_shift": 35.39497756958008
+ },
+ {
+  "top": 16,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.5847010612487793,
+  "max_shift": 11.56512451171875
+ },
+ {
+  "top": 16,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.4397590160369873,
+  "max_shift": 14.070746421813965
+ },
+ {
+  "top": 16,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.6332412958145142,
+  "max_shift": 18.926239013671875
+ },
+ {
+  "top": 112,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8946214914321899,
+  "max_shift": 12.443357467651367
+ },
+ {
+  "top": 112,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8841443061828613,
+  "max_shift": 8.02267837524414
+ },
+ {
+  "top": 112,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9177987575531006,
+  "max_shift": 11.694538116455078
+ },
+ {
+  "top": 112,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8938426971435547,
+  "max_shift": 9.092554092407227
+ },
+ {
+  "top": 208,
+  "left": 16,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8444377183914185,
+  "max_shift": 12.549514770507812
+ },
+ {
+  "top": 208,
+  "left": 112,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9237385988235474,
+  "max_shift": 8.292612075805664
+ },
+ {
+  "top": 208,
+  "left": 208,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.9057968854904175,
+  "max_shift": 9.81277084350586
+ },
+ {
+  "top": 208,
+  "left": 304,
+  "height": 64,
+  "width": 64,
+  "status": "proposed",
+  "peak_support": 0.8992299437522888,
+  "max_shift": 9.533443450927734
+ }
+]
